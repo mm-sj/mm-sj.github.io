@@ -1,7 +1,7 @@
 """quick/index.html(문서형 포트폴리오)을 받아 A4 인쇄용 HTML 두 벌(제출용·웹 공개용)을 만든다."""
 import re, sys
 SRC, OUT = sys.argv[1], sys.argv[2]
-PHONE = '010-5152-1181'
+PHONE = __import__('os').environ.get('PHONE', '')  # 공개 레포라 번호는 적지 않는다
 src = open(SRC, encoding='utf-8').read()
 
 def build(with_phone: bool) -> str:

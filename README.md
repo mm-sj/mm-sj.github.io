@@ -1,6 +1,6 @@
 # 오창민 포트폴리오
 
-https://mm-sj.github.io
+https://mm-sj.github.io/plan/ (서비스 기획 버전 — `plan` 브랜치, 배포는 main의 deploy.yml)
 
 첫 화면은 제가 만든 DocQ 메인 화면의 룰렛 메뉴 구조를 가져와 다시 만든 것입니다.
 아래 룰렛을 돌리면 위 카드가 같이 넘어갑니다. 휠, 방향키, 드래그(스와이프)로 조작합니다.
