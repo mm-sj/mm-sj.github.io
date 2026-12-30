@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { PROFILE } from '../content'
+import { AX_PROJECT, PROFILE } from '../content'
 import { openFolio, modalClick } from '../ui/Modal'
 import { ABOUT, FRIDGE, ITEMS, type LobbyItem } from './items'
 import { BACKDROPS } from './Backdrops'
@@ -182,7 +182,7 @@ function CardBody({ item, active }: { item: LobbyItem; active: boolean }) {
           ))}
         </div>
         <div className="head">
-          <span className="no" style={{ '--sw': item.color } as React.CSSProperties}>01</span>
+          <span className="no" style={{ '--sw': item.color } as React.CSSProperties}>{AX_PROJECT.no}</span>
           <h1 className="wood">{FRIDGE.title}</h1>
           <span className="award">팀 우수상 · 1위</span>
         </div>
