@@ -137,7 +137,7 @@ function CardBody({ item, active }: { item: LobbyItem; active: boolean }) {
         <Clip src={p.video} poster={p.poster} label={`${p.title} 화면 영상`} active={active} />
         <div className="head">
           <span className="no" style={{ '--sw': item.color } as React.CSSProperties}>{p.no}</span>
-          <h1 className="wood">{p.title}</h1>
+          <h2 className="wood">{p.title}</h2>
           <span className="award">{p.award.replace('SSAFY ', '')}</span>
         </div>
         <p className="desc">{p.line}</p>
@@ -183,7 +183,7 @@ function CardBody({ item, active }: { item: LobbyItem; active: boolean }) {
         </div>
         <div className="head">
           <span className="no" style={{ '--sw': item.color } as React.CSSProperties}>{AX_PROJECT.no}</span>
-          <h1 className="wood">{FRIDGE.title}</h1>
+          <h2 className="wood">{FRIDGE.title}</h2>
           <span className="award">팀 우수상 · 1위</span>
         </div>
         <p className="desc">{FRIDGE.line}</p>
