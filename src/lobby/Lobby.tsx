@@ -410,6 +410,7 @@ export function Lobby() {
     const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
     const parts: { panel: HTMLElement; board: HTMLElement; plate: HTMLElement; body: HTMLElement; mini: HTMLElement; h: number }[] = []
     let lastP = 0
+    let gap = 78 // 옆 카드까지의 거리(카드 폭의 %). 가로로 넓은 배치에서는 CSS의 --step이 줄인다
 
     const draw = (p: number) => {
       lastP = p
@@ -432,14 +433,15 @@ export function Lobby() {
         const m = Math.min(a, 1)
         const s = a <= 1 ? 1 - 0.38 * a : Math.max(0.45, 0.62 - 0.17 * (a - 1))
         const op = narrow ? clamp(1 - a * 1.3) : a <= 1 ? 1 : clamp(2 - a)
-        el.style.transform = `translate(${-50 + 78 * o}%, -50%) scale(${(fit.current[i] || 1) * s}) rotateY(${-25 * clamp(o, -1, 1)}deg)`
+        el.style.transform = `translate(${-50 + gap * o}%, -50%) scale(${(fit.current[i] || 1) * s}) rotateY(${-25 * clamp(o, -1, 1)}deg)`
         el.style.opacity = String(op)
         el.style.visibility = op < 0.01 ? 'hidden' : 'visible'
         el.style.zIndex = String(Math.round(40 - a * 10))
         el.style.pointerEvents = op < 0.3 ? 'none' : ''
         const n = nat.current[i]
         if (n) {
-          const h = Math.round(n + (300 - n) * m)
+          const side = Math.min(el.offsetWidth * 0.6, 400) // 옆 카드(아크릴 판) 높이
+          const h = Math.round(n + (side - n) * m)
           if (h !== part.h) {
             part.h = h
             part.panel.style.height = `${h}px`
@@ -461,8 +463,11 @@ export function Lobby() {
     }
 
     const measure = () => {
-      const show = Math.min(300, Math.max(190, window.innerHeight * 0.3))
+      // 룰렛이 보이는 높이(--show)는 CSS가 정하므로 .stage 위치에서 거꾸로 읽는다: top = (28 + vh - show - 90) / 2
+      const stage = root.current?.querySelector<HTMLElement>('.stage')
+      const show = stage ? window.innerHeight - 62 - stage.offsetTop * 2 : window.innerHeight * 0.22
       const low = window.innerHeight < 760
+      gap = (root.current && parseFloat(getComputedStyle(root.current).getPropertyValue('--step'))) || 78
       const room = window.innerHeight - show - 28 - (low ? 80 : 100)
       for (let i = 0; i < TOTAL; i++) {
         const el = cards.current[i]
