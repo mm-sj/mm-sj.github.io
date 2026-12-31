@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 
 root = sys.argv[3] if len(sys.argv) > 3 else 'render'
 FOOT = ('<div style="width:100%;margin:0 15mm;padding-top:5px;border-top:0.5px solid #d8d4cc;display:flex;justify-content:space-between;'
-        'font:8px \'IBM Plex Sans KR\',sans-serif;color:#8a857d"><span>오창민 · 프론트엔드</span>'
+        'font:10px \'Noto Sans CJK KR\',\'Noto Sans KR\',sans-serif;color:#8a857d"><span>오창민 · 프론트엔드</span>'
         '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', '4310', '-d', root], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)

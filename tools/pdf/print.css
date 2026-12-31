@@ -9,7 +9,7 @@ body { background: #fff; font-size: 13.3px; line-height: 1.62; }
 /* 표지 */
 .cover { grid-template-columns: minmax(0, 1fr) 138px; gap: 28px; }
 .side { order: 0; display: block; }
-.cover .lede { font-family: 'Hahmlet', serif; font-size: 22px; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
+.cover .lede { font-family: 'Hahmlet', serif; font-size: 22px; font-weight: 700; margin-bottom: 10px; line-height: 1.4; text-wrap: balance; word-break: keep-all; }
 .side .contact { margin-top: 10px; gap: 1px; font-size: 11px; }
 .side .contact h1 { font-family: 'Hahmlet', serif; font-size: 19px; margin-bottom: 4px; }
 .info { margin-top: 16px; font-size: 12px; gap: 4px 12px; }
@@ -81,6 +81,9 @@ aside li { padding: 1px 0 1px 11px; }
 #docq .media .two, #wyd .media .two { grid-template-columns: 1fr; align-content: space-between; }
 #docq .two figure:nth-child(3) { display: none; }
 #docq .two figure:nth-child(1) { display: none; }
-#wyd .two img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+#wyd .two img { aspect-ratio: 1280 / 678; object-fit: contain; background: #0b0b0e; }
 #jabis .deep { gap: 24px; }
-#jabis .deep .media .two img { aspect-ratio: 16 / 9; object-fit: cover; }
+#jabis .deep .media .two img { aspect-ratio: 1280 / 622; object-fit: cover; }
+#jabis .deep .charts { margin-top: -10px; }
+#jabis .deep .charts .two img { aspect-ratio: 2 / 1; }
+#fridge .two img { aspect-ratio: 1600 / 1000; object-fit: contain; background: #1b1b1e; }
